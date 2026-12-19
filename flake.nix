@@ -29,7 +29,7 @@
         pkgs = (import nixpkgs) { inherit system overlays; };
 
         toolchain = (
-          pkgs.rust-bin.stable.latest.default.override {
+          pkgs.rust-bin.stable.latest.minimal.override {
             extensions = [ "rust-src" ];
           }
         );
@@ -65,7 +65,9 @@
         };
         devShell = pkgs.mkShell {
           nativeBuildInputs = [
-            toolchain
+            (pkgs.rust-bin.stable.latest.default.override {
+              extensions = [ "rust-src" ];
+            })
           ];
           RUST_SRC_PATH = "${toolchain}/lib/rustlib/src/rust/library";
         };
